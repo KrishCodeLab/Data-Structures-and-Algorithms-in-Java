@@ -49,5 +49,25 @@ public class InsertInMiddle {
       temp = temp.next;
     }
     System.out.print("NULL");
+    System.out.println();
+
+    // Insert Node before given Node
+    Node newNode1 = new Node(1111);
+    temp = head;
+
+    while (temp.next.data != 3000) {
+      temp = temp.next;
+    }
+
+    newNode1.next = temp.next;
+    temp.next = newNode1;
+
+    temp = head;
+
+    while (temp.next != null) {
+      System.out.print(temp.data + "--->");
+      temp = temp.next;
+    }
+    System.out.print("NULL");
   }
 }
