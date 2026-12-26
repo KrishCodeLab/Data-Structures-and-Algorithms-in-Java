@@ -60,11 +60,39 @@ public class Linkedlist {
     Node temp = head;
     if (temp == null) {
       System.out.println("The Linkedlist is empty...");
+      return;
     } else {
       while (temp.next.next != null) {
         temp = temp.next;
       }
       temp.next = null;
+    }
+  }
+
+  public void Remove_Before(int position) {
+    Node temp = head;
+    if (temp == null) {
+      System.out.println("The Linkedlist is empty");
+      return;
+    } else if (position <= 2) {
+      System.out.println("Incorrect Position");
+      return;
+    } else {
+      temp = head;
+      for (int i = 1; i < position - 2; i++) {
+        if (temp.next == null) {
+          System.out.println("Incorrect Position..");
+          return;
+        }
+        temp = temp.next;
+      }
+
+      if (temp.next == null || temp.next.next == null) {
+        System.out.println("Incorrect Position..");
+        return;
+      }
+
+      temp.next = temp.next.next;
     }
   }
 
@@ -75,7 +103,12 @@ public class Linkedlist {
     list.insert(2);
     list.insert(3);
     list.insert(4);
-    list.insert(5);
+    list.insert(6);
+    list.insert(7);
+    list.insert(8);
+    list.insert(9);
+    list.insert(10);
+
     System.out.println("Original Linked List :");
     list.display();
 
@@ -88,5 +121,8 @@ public class Linkedlist {
     System.out.println("\nLast Node Removed");
     list.display();
 
+    list.Remove_Before(5);
+    System.out.println("\nRemove Node before given Node : ");
+    list.display();
   }
 }
