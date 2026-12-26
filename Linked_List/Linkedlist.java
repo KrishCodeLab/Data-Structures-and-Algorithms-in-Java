@@ -56,6 +56,18 @@ public class Linkedlist {
     }
   }
 
+  public void Remove_Last() {
+    Node temp = head;
+    if (temp == null) {
+      System.out.println("The Linkedlist is empty...");
+    } else {
+      while (temp.next.next != null) {
+        temp = temp.next;
+      }
+      temp.next = null;
+    }
+  }
+
   public static void main(String[] args) {
 
     Linkedlist list = new Linkedlist();
@@ -70,6 +82,10 @@ public class Linkedlist {
     list.Remove_First();
 
     System.out.println("\nFirst Node Removed : ");
+    list.display();
+
+    list.Remove_Last();
+    System.out.println("\nLast Node Removed");
     list.display();
 
   }
