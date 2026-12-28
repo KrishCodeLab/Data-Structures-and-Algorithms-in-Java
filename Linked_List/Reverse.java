@@ -31,6 +31,24 @@ public class Reverse {
     Reverse.head = prev;
   }
 
+  public static Node Reverse_Linkedlist_ReturnWithNode(Node head) {
+    Node curr;
+    Node next;
+    Node prev;
+
+    curr = head;
+    prev = null;
+    while (curr != null) {
+      next = curr.next;
+      curr.next = prev;
+      prev = curr;
+      curr = next;
+
+    }
+
+    return prev;
+  }
+
   public static void display_linkedlist() {
     Node temp;
     temp = head;
@@ -59,5 +77,7 @@ public class Reverse {
     Reverse_Linkedlist(head);
     display_linkedlist();
 
+    head = Reverse_Linkedlist_ReturnWithNode(head);
+    display_linkedlist();
   }
 }
