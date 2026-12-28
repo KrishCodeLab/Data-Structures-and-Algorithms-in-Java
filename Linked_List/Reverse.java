@@ -60,7 +60,7 @@ public class Reverse {
   }
 
   public static void main(String[] args) {
-    // Check Palindrome
+    // Reverse Node
     Node first = new Node(100);
     Node second = new Node(200);
     Node third = new Node(300);
